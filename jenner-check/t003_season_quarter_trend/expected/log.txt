@@ -1,0 +1,155 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Mock rows standing in for project.file7 */
+5          data file7;
+6            input incident_id start_date :date9. crime_rate;
+7            format start_date date9.;
+8            datalines;
+21         ;
+22         run;
+
+NOTE: The data set WORK.FILE7 has 12 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23
+24         /* Creating Season variable */
+25         data file7;
+26         set file7;
+27         FORMAT date_new yymmn6.;
+28         date_new = start_date;
+29         Format season $10.;
+30         if month(start_date) in (12,1,2) then season = "Winter";
+31         else if month(start_date) in (3,4,5) then season = "Spring";
+32         else if month(start_date) in (6,7,8) then season = "Summer";
+33         else if month(start_date) in (9,10,11) then season = "Fall";
+34         Format start_month start_year 8.;
+35         start_month = month(start_date);
+36         start_year = year(start_date);
+37         run;
+
+NOTE: There were 12 observations read from the data set WORK.FILE7.
+NOTE: The data set WORK.FILE7 has 12 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+38
+39         data file7;
+40         set file7;
+41         Format quarter $20.;
+42         if month(start_date) in (6,7,8) and year(start_date)=2016 then quarter = "16.3Summer";
+43         else if month(start_date) in (9,10,11) and year(start_date)=2016 then quarter = "16.4Fall";
+44         else if month(start_date)=12 and year(start_date)=2016 then quarter = "17.1Winter";
+45         else if month(start_date) in (1,2) and year(start_date)=2017 then quarter = "17.1Winter";
+46         else if month(start_date) in (3,4,5) and year(start_date)=2017 then quarter = "17.2Spring";
+47         else if month(start_date) in (6,7,8) and year(start_date)=2017 then quarter = "17.3Summer";
+48         else if month(start_date) in (9,10,11) and year(start_date)=2017 then quarter = "17.4Fall";
+49         else if month(start_date)=12 and year(start_date)=2017 then quarter = "18.1Winter";
+50         else if month(start_date) in (1,2) and year(start_date)=2018 then quarter = "18.1Winter";
+51         else if month(start_date) in (3,4,5) and year(start_date)=2018 then quarter = "18.2Spring";
+52         else if month(start_date) in (6,7,8) and year(start_date)=2018 then quarter = "18.3Summer";
+53         else if month(start_date) in (9,10,11) and year(start_date)=2018 then quarter = "18.4Fall18";
+54         else if month(start_date)=12 and year(start_date)=2018 then quarter = "19.1Winter";
+55         else if month(start_date) in (1,2) and year(start_date)=2019 then quarter = "19.1Winter";
+56         else if month(start_date) in (3,4,5) and year(start_date)=2019 then quarter = "19.2Spring";
+57         run;
+
+NOTE: There were 12 observations read from the data set WORK.FILE7.
+NOTE: The data set WORK.FILE7 has 12 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+58
+59         /* GLM regression for Avg Crime Rate */
+60         proc sql;
+61         create table test1 as
+62         select mean(crime_rate) as Avg_crime_rate,quarter
+63         from file7
+64         group by quarter;
+NOTE: Table WORK.TEST1 created, with 11 rows and 2 columns.
+65         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+66
+67         data test1;
+68         set test1(drop=quarter);
+69         Tslot=_N_;
+70         run;
+
+NOTE: There were 11 observations read from the data set WORK.TEST1.
+NOTE: The data set WORK.TEST1 has 11 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+71
+72         proc reg data=test1 outest=RegOut;
+73            OxyHat: model Avg_crime_rate = Tslot;
+74            title 'Regression Scoring Example';
+75         run;
+76         proc print data=RegOut;
+NOTE: The data set WORK.REGOUT has 1 observations and 7 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+77            title2 'OUTEST= Data Set from PROC REG';
+78         run;
+
+NOTE: There were 1 observations read from the data set WORK.REGOUT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+79         proc score data=test1 score=RegOut out=RScoreP type=parms;
+80            var Tslot;
+81         run;
+NOTE: The data set WORK.RSCOREP has 11 observations and 3 variables.
+NOTE: PROCEDURE SCORE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+82         proc print data=RScoreP;
+83            title2 'Predicted Scores for Regression';
+84         run;
+
+NOTE: There were 11 observations read from the data set WORK.RSCOREP.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+85         proc score data=test1 score=RegOut out=RScoreR type=parms;
+86            var Avg_crime_rate Tslot;
+87         run;
+NOTE: The data set WORK.RSCORER has 11 observations and 3 variables.
+NOTE: PROCEDURE SCORE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+88         proc print data=RScoreR;
+89            title2 'Negative Residual Scores for Regression';
+90         run;
+
+NOTE: There were 11 observations read from the data set WORK.RSCORER.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

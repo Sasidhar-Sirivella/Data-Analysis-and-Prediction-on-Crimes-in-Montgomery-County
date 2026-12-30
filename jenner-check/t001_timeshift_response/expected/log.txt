@@ -1,0 +1,141 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Mock rows standing in for project.finaldata1 (crime.csv is not in the repo) */
+5          data finaldata1;
+6            infile datalines dlm='|';
+7            informat start_date_time dispatch_date___time datetime20.;
+8            length crime_name1 $24;
+9            input incident_id zip_code crime_name1 start_date_time dispatch_date___time;
+10           format start_date_time dispatch_date___time datetime20.;
+11           datalines;
+20         ;
+21         run;
+
+NOTE: The data set WORK.FINALDATA1 has 8 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+22
+23         /* Deriving start & dispatch date and time */
+24         data file3;
+25         set finaldata1;
+26         format start_date dispatch_date date9.;
+27         format start_time dispatch_time time.;
+28         start_date = datepart(start_date_time);
+29         dispatch_date = datepart(dispatch_date___time);
+30         start_time = timepart(start_date_time);
+31         dispatch_time = timepart(dispatch_date___time);
+32         run;
+
+NOTE: There were 8 observations read from the data set WORK.FINALDATA1.
+NOTE: The data set WORK.FILE3 has 8 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33
+34         /* Defining Timeshift based on Start Time */
+35         data file4;
+36         set file3;
+37         format timeshift $10.;
+38            select;
+39               when ("00:00:00"t <= start_time < "06:00:00"t) timeshift="12am-6am";
+40               when ("06:00:00"t <= start_time< "12:00:00"t) timeshift="6am-12pm";
+41               when ("12:00:00"t <= start_time< "18:00:00"t) timeshift="12pm-6pm";
+42               when ("18:00:00"t <= start_time< "24:00:00"t) timeshift="6pm-12am";
+43               otherwise timeshift="";  * representing "unknown" day ;
+44            end;
+45         run;
+
+NOTE: There were 8 observations read from the data set WORK.FILE3.
+NOTE: The data set WORK.FILE4 has 8 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+46
+47         /* Calculating Response Time in minutes */
+48         data file5;
+49         set file4;
+50         Response_time_min = (dispatch_date___time-start_date_time)/60;
+51         run;
+
+NOTE: There were 8 observations read from the data set WORK.FILE4.
+NOTE: The data set WORK.FILE5 has 8 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+52
+53         data file7;
+54         set file5;
+55         if response_time_min < 0 then response_time1=.;
+56         else if response_time_min > 2880 then response_time1=.;
+57         else response_time1 = response_time_min;
+58         run;
+
+NOTE: There were 8 observations read from the data set WORK.FILE5.
+NOTE: The data set WORK.FILE7 has 8 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59
+60         proc sql;
+61         create table response_time as
+62         select mean(response_time1) as mean_res_time, timeshift
+63         from file7
+64         group by timeshift;
+NOTE: Table WORK.RESPONSE_TIME created, with 4 rows and 2 columns.
+65         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+66
+67         proc sql;
+68         create table time_shift as
+69         select count(incident_id) as count,crime_name1,timeshift
+70         from file7
+71         group by crime_name1,timeshift;
+NOTE: Table WORK.TIME_SHIFT created, with 7 rows and 3 columns.
+72         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+73
+74         proc print data=file7; var incident_id start_time timeshift response_time_min response_time1; run;
+
+NOTE: There were 8 observations read from the data set WORK.FILE7.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+75         proc print data=response_time; run;
+
+NOTE: There were 4 observations read from the data set WORK.RESPONSE_TIME.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+76         proc print data=time_shift; run;
+
+NOTE: There were 7 observations read from the data set WORK.TIME_SHIFT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

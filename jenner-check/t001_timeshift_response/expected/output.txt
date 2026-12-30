@@ -1,0 +1,38 @@
+                                                   The Jenner System            09:28 Wednesday, December 30, 2026     1
+
+                                 incident_      start_                  Response_    response_
+                          Obs        id           time    timeshift      time_min      time1
+
+                           1         1         2:15:00    12am-6am           25          25
+                           2         2         7:30:00    6am-12pm           11          11
+                           3         3        13:05:00    12pm-6pm           45          45
+                           4         4        19:45:00    6pm-12am            7           7
+                           5         5        23:59:00    6pm-12am           11          11
+                           6         6        11:00:00    6am-12pm          -10           .
+                           7         7        16:20:00    12pm-6pm           15          15
+                           8         8         3:00:00    12am-6am         3240           .
+
+
+                                                   The Jenner System            09:28 Wednesday, December 30, 2026     2
+
+                                                      mean_
+                                             Obs    res_time    timeshift
+
+                                              1        25       12am-6am
+                                              2        30       12pm-6pm
+                                              3        11       6am-12pm
+                                              4         9       6pm-12am
+
+
+                                                   The Jenner System            09:28 Wednesday, December 30, 2026     3
+
+                                  Obs    count    crime_name1               timeshift
+
+                                   1       1      Crime Against Person      12am-6am
+                                   2       1      Crime Against Person      6am-12pm
+                                   3       1      Crime Against Property    12am-6am
+                                   4       2      Crime Against Property    12pm-6pm
+                                   5       1      Crime Against Property    6am-12pm
+                                   6       1      Crime Against Society     6pm-12am
+                                   7       1      Other                     6pm-12am
+

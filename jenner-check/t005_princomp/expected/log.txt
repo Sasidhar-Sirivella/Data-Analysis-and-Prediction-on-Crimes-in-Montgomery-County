@@ -1,0 +1,47 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Mock rows standing in for the zip-level modelling table (final_SAS_data.csv) */
+5          data model;
+6            input Avg_distance Avg_Response_time Unemployment_rate Race_Percentage Population count_beats;
+7            datalines;
+18         ;
+19         run;
+
+NOTE: The data set WORK.MODEL has 10 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20
+21         ods noproctitle;
+22         ods graphics / imagemap=on;
+NOTE: ODS Graphics is ON (format=SVG).
+23
+24         proc princomp data=model plots(only)=(scree);
+25             var Avg_distance Avg_Response_time Unemployment_rate Race_Percentage Population count_beats;
+26         run;
+NOTE: Eigenvalues of the Correlation Matrix:
+NOTE:   Prin1: Eigenvalue=5.752601  Proportion=0.9588  Cumulative=0.9588
+NOTE:   Prin2: Eigenvalue=0.181400  Proportion=0.0302  Cumulative=0.9890
+NOTE:   Prin3: Eigenvalue=0.039927  Proportion=0.0067  Cumulative=0.9957
+NOTE:   Prin4: Eigenvalue=0.018409  Proportion=0.0031  Cumulative=0.9987
+NOTE:   Prin5: Eigenvalue=0.005597  Proportion=0.0009  Cumulative=0.9997
+NOTE:   Prin6: Eigenvalue=0.002067  Proportion=0.0003  Cumulative=1.0000
+NOTE: Eigenvectors:
+NOTE:   Variable          Prin1      Prin2      Prin3      Prin4      Prin5      Prin6
+NOTE:   Avg_distance    0.413876   -0.224813    0.244631    0.070665   -0.650579    0.538585
+NOTE:   Avg_Response_time    0.415365   -0.143880    0.091323    0.303751   -0.275839   -0.793775
+NOTE:   Unemployment_rate    0.411241   -0.211850    0.610033   -0.375748    0.522180   -0.001468
+NOTE:   Race_Percentage   -0.411347    0.117971    0.652152    0.620646    0.056704    0.056192
+NOTE:   Population      0.383575    0.919644    0.070076    0.002429   -0.008970    0.046130
+NOTE:   count_beats     0.413186   -0.155612   -0.359810    0.613473    0.474016    0.273055
+NOTE: Number of Observations: 10
+NOTE: Analysis based on Correlation Matrix
+NOTE: PROCEDURE PRINCOMP used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+

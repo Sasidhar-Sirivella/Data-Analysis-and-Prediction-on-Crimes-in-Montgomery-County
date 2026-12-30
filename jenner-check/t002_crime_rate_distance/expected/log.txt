@@ -1,0 +1,119 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Mock rows standing in for project.finaldata1 and Police Dist.xlsx */
+5          data finaldata1;
+6            input incident_id zip_code population police_district_name :$12. latitude longitude;
+7            datalines;
+15         ;
+16         run;
+
+NOTE: The data set WORK.FINALDATA1 has 7 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+17
+18         data import;
+19           input police_district_name :$12. latitude1 longitude1;
+20           datalines;
+24         ;
+25         run;
+
+NOTE: The data set WORK.IMPORT has 3 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26
+27         /* Calculating Crime Rate */
+28         proc sql;
+29         create table crime_zipcode as
+30         select count(incident_id) as count, zip_code, population
+31         from finaldata1
+32         group by zip_code,population;
+NOTE: Table WORK.CRIME_ZIPCODE created, with 4 rows and 3 columns.
+33         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+34
+35         data crime_rate;
+36         set crime_zipcode;
+37         crime_rate=(count/population)*100;
+38         run;
+
+NOTE: There were 4 observations read from the data set WORK.CRIME_ZIPCODE.
+NOTE: The data set WORK.CRIME_RATE has 4 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+39
+40         proc sql;
+41         create table finaldata1 as
+42         select a.*,b.crime_rate
+43         from finaldata1 a
+44         left join crime_rate b
+45         on a.zip_code=b.zip_code;
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table WORK.FINALDATA1 created, with 7 rows and 7 columns.
+46         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+47
+48         /* Calculating Distance between Police station and Crime Location */
+49         proc sql;
+50         create table file6 as
+51         select a.*,b.latitude1,b.longitude1
+52         from finaldata1 a
+53         left join import b
+54         on a.police_district_name=b.police_district_name;
+NOTE: Table WORK.FILE6 created, with 7 rows and 9 columns.
+55         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+56
+57         data file7;
+58         set file6;
+59         distance_miles = geodist(latitude,longitude,latitude1,longitude1,'DM');
+60         run;
+
+NOTE: There were 7 observations read from the data set WORK.FILE6.
+NOTE: The data set WORK.FILE7 has 7 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+61
+62         proc means data=file7;
+63         var distance_miles;
+64         run;
+NOTE: There were 7 observations read from the data set WORK.FILE7.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+65
+66         proc print data=crime_rate; run;
+
+NOTE: There were 4 observations read from the data set WORK.CRIME_RATE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

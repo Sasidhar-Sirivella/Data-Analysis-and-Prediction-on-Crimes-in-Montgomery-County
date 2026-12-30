@@ -1,0 +1,44 @@
+                                                   The Jenner System            09:28 Wednesday, December 30, 2026     1
+
+                                                 Observations        10
+                                                 Variables            6
+
+                                                   Simple Statistics                                           
+
+                  Avg_distance  Avg_Response_time  Unemployment_rate  Race_Percentage   Population  count_beats
+
+        Mean       1.710000000        17.19000000        4.140000000      53.92000000  40000.00000  4.500000000
+        StD        0.851730265         5.40708383        1.250955191       6.59676688   8498.36586  1.581138830
+
+                                                  Correlation Matrix                                               
+
+                       Avg_distance  Avg_Response_time  Unemployment_rate  Race_Percentage  Population  count_beats
+
+    Avg_distance             1.0000             0.9962             0.9913          -0.9771      0.8765       0.9859
+    Avg_Response_time        0.9962             1.0000             0.9875          -0.9803      0.8927       0.9923
+    Unemployment_rate        0.9913             0.9875             1.0000          -0.9659      0.8737       0.9718
+    Race_Percentage         -0.9771            -0.9803            -0.9659           1.0000     -0.8861      -0.9832
+    Population               0.8765             0.8927             0.8737          -0.8861      1.0000       0.8848
+    count_beats              0.9859             0.9923             0.9718          -0.9832      0.8848       1.0000
+
+                                     Eigenvalues of the Correlation Matrix          
+
+                                      Eigenvalue  Difference  Proportion  Cumulative
+
+                                   1  5.75260062  5.57120088      0.9588      0.9588
+                                   2  0.18139975  0.14147296      0.0302      0.9890
+                                   3  0.03992679  0.02151805      0.0067      0.9957
+                                   4  0.01840874  0.01281154      0.0031      0.9987
+                                   5  0.00559720  0.00353030      0.0009      0.9997
+                                   6  0.00206690                  0.0003      1.0000
+
+                                                     Eigenvectors                                 
+
+                                           Prin1     Prin2     Prin3     Prin4     Prin5     Prin6
+
+                     Avg_distance       0.413876  -.224813  0.244631  0.070665  -.650579  0.538585
+                     Avg_Response_time  0.415365  -.143880  0.091323  0.303751  -.275839  -.793775
+                     Unemployment_rate  0.411241  -.211850  0.610033  -.375748  0.522180  -.001468
+                     Race_Percentage    -.411347  0.117971  0.652152  0.620646  0.056704  0.056192
+                     Population         0.383575  0.919644  0.070076  0.002429  -.008970  0.046130
+                     count_beats        0.413186  -.155612  -.359810  0.613473  0.474016  0.273055

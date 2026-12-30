@@ -1,0 +1,77 @@
+                                               Regression Scoring Example       09:28 Wednesday, December 30, 2026     1
+
+                                                   The REG Procedure
+                                                     Model: OxyHat                                                      
+                                           Dependent Variable: Avg_crime_rate                                           
+
+                                         Number of Observations Read        11
+                                         Number of Observations Used        11
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF   Squares      Square   F Value    Pr > F
+                          ---------------  --------  --------  ----------  --------  --------
+                          Model                   1   0.05727     0.05727    272.73    <.0001
+                          Error                   9   0.00189  0.00021000                    
+                          Corrected Total        10   0.05916                                
+
+                               Root MSE             0.01449    R-Square            0.9681
+                               Dependent Mean       0.52818    Adj R-Sq            0.9645
+                               Coeff Var            2.74363
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1    0.39127   0.00937     41.75    <.0001
+                              Tslot             1    0.02282   0.00138     16.51    <.0001
+
+
+                                               Regression Scoring Example       09:28 Wednesday, December 30, 2026     2
+                                             OUTEST= Data Set from PROC REG
+
+                                                                                                   Avg_
+             Obs    _MODEL_    _TYPE_       _DEPVAR_         _RMSE_    Intercept       Tslot    crime_rate
+
+              1     OxyHat     PARMS     Avg_crime_rate    0.014491     0.39127     0.022818        -1
+
+
+                                               Regression Scoring Example       09:28 Wednesday, December 30, 2026     3
+                                            Predicted Scores for Regression
+
+                                                   Avg_
+                                         Obs    crime_rate    Tslot     OxyHat
+
+                                           1       0.40          1     0.41409
+                                           2       0.42          2     0.43691
+                                           3       0.46          3     0.45973
+                                           4       0.50          4     0.48255
+                                           5       0.52          5     0.50536
+                                           6       0.55          6     0.52818
+                                           7       0.54          7     0.55100
+                                           8       0.58          8     0.57382
+                                           9       0.60          9     0.59664
+                                          10       0.61         10     0.61945
+                                          11       0.63         11     0.64227
+
+
+                                               Regression Scoring Example       09:28 Wednesday, December 30, 2026     4
+                                        Negative Residual Scores for Regression
+
+                                                  Avg_
+                                        Obs    crime_rate    Tslot       OxyHat
+
+                                          1       0.40          1      0.014091
+                                          2       0.42          2      0.016909
+                                          3       0.46          3     -0.000273
+                                          4       0.50          4     -0.017455
+                                          5       0.52          5     -0.014636
+                                          6       0.55          6     -0.021818
+                                          7       0.54          7      0.011000
+                                          8       0.58          8     -0.006182
+                                          9       0.60          9     -0.003364
+                                         10       0.61         10      0.009455
+                                         11       0.63         11      0.012273
+
