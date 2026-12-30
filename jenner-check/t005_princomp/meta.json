@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_princomp",
+  "source_file": "Master_Code.sas",
+  "source_blob_sha": "e6ed12f9b66f0170a8decfe47181faa5ef2c9558",
+  "source_commit": "563afec36c65a63ea2c33f104b4d4580ea923a31",
+  "notes": "PROC PRINCOMP with scree plot request on 10 mock zip-level rows with a subset of the original variables."
+}

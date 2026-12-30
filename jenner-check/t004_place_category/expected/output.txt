@@ -1,0 +1,24 @@
+                                                   The Jenner System            09:28 Wednesday, December 30, 2026     1
+
+                                          Obs    count    place1
+
+                                           1       1      Others
+                                           2       2      Parking Lot
+                                           3       3      Residence
+                                           4       2      Retail
+                                           5       2      Street
+
+
+                                                   The Jenner System            09:28 Wednesday, December 30, 2026     2
+
+                             Obs    count    place1                  crime_name1
+
+                              1       1      Others                  Crime Against Person
+                              2       1      Parking Lot             Crime Against Property
+                              3       1      Parking Lot             Crime Against Society
+                              4       2      Residence               Crime Against Person
+                              5       1      Residence               Crime Against Property
+                              6       2      Retail                  Crime Against Property
+                              7       1      Street                  Crime Against Society
+                              8       1      Street                  Other
+

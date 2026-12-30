@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-30T09:29:06.406503Z",
+  "_captured_run_id": "r_439ce8862313450c8b08a22ee4897470",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.MODEL has 10 observations and 6 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

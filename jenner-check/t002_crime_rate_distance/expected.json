@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-12-30T09:29:06.404657Z",
+  "_captured_run_id": "r_1af072278e7c4243bb3d8ee4850b8527",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set WORK.FINALDATA1 has 7 observations and 6 variables.",
+    "NOTE: The data set WORK.IMPORT has 3 observations and 3 variables.",
+    "NOTE: Table WORK.CRIME_ZIPCODE created, with 4 rows and 3 columns."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem."
+    ]
+  }
+}
